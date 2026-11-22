@@ -98,7 +98,7 @@ export function OutstandingWorkList({ items, role }: Props) {
             <Text
               className={
                 late
-                  ? "mt-1 text-xs font-semibold text-error"
+                  ? "mt-1 text-xs font-semibold text-error dark:text-dark-text"
                   : "mt-1 text-xs text-text-secondary dark:text-dark-text-secondary"
               }
             >
