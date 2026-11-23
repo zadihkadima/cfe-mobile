@@ -29,6 +29,12 @@ const baseConfig = {
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "automatic",
+  updates: {
+    url: "https://u.expo.dev/f05c0837-a04d-4aa1-bbca-8f46691ac285",
+  },
+  runtimeVersion: {
+    policy: "appVersion",
+  },
   ios: {
     supportsTablet: true,
     // Kept for Play Console continuity: changing the bundle/package ID would
