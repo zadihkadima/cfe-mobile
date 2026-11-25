@@ -95,7 +95,7 @@ const baseConfig = {
         // blue for everyone who has.
         backgroundColor: "#0F243B",
         image: "./assets/splash-icon.png",
-        imageWidth: 160,
+        imageWidth: 180,
       },
     ],
     [
