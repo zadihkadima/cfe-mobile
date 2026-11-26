@@ -1,4 +1,4 @@
-import { Menu, Bell, MessageCircle, Moon, Sun } from "lucide-react-native";
+import { ArrowLeft, Menu, Bell, MessageCircle, Moon, Sun } from "lucide-react-native";
 import { Modal, Pressable, Text, View } from "react-native";
 import { useState } from "react";
 
@@ -14,6 +14,8 @@ import { router, usePathname } from "expo-router";
 
 interface Props {
   onMenu(): void;
+
+  onBack?(): void;
 
   onMessages?(): void;
 
@@ -111,6 +113,7 @@ function Badge({
 
 export function AppHeader({
   onMenu,
+  onBack,
   onMessages,
   onNotifications,
   onProfile,
@@ -222,6 +225,26 @@ export function AppHeader({
       {/* Left */}
 
       <View className="flex-row items-center">
+
+        {/* Back button sits above the drawer menu. A back control is only
+            rendered when a screen explicitly opts into one -- hub screens
+            (History, Settings, ...) carry their own back or home entry, while
+            nested screens such as Security or Appearance land here from a
+            settings hub and need a visible way back. */}
+        {onBack ? (
+          <Pressable
+            onPress={onBack}
+            accessibilityRole="button"
+            accessibilityLabel="Back"
+            className="mr-3"
+          >
+            <View
+              className="w-10 h-10 rounded-full items-center justify-center bg-surface dark:bg-dark-surface border border-border dark:border-dark-border"
+            >
+              <ArrowLeft size={18} color={theme.colors.textMuted} />
+            </View>
+          </Pressable>
+        ) : null}
 
         <IconButton onPress={onMenu} label="Open menu">
           <Menu

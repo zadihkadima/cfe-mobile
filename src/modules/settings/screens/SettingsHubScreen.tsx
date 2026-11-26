@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useRouter } from "expo-router";
 import {
@@ -12,7 +13,6 @@ import {
   Palette,
   ShieldCheck,
 } from "lucide-react-native";
-import { useSelector } from "react-redux";
 
 import { RootState } from "@/core/store";
 import { Icon } from "@/design-system/ui";
@@ -112,15 +112,28 @@ const ENTRIES: Entry[] = [
 export function SettingsHubScreen() {
   const router = useRouter();
   const role = useSelector((state: RootState) => state.auth.user?.role);
+  const insets = useSafeAreaInsets();
 
   const entries = useMemo(
     () => ENTRIES.filter((entry) => !entry.roles || (role && entry.roles.includes(role))),
     [role],
   );
 
+  // Safe fallback if there is no navigation history (e.g., deep link entry)
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/profile");
+    }
+  }, [router]);
+
   return (
-    <SharedLayout title="Settings">
-      <View className="px-4 pt-2">
+    <SharedLayout title="Settings" backButton={{ onPress: handleBack, label: "Back to profile" }}>
+      <View
+        className="px-4 pt-2"
+        style={{ paddingTop: insets.top + 8 }}
+      >
         {entries.map((entry) => (
           <PressableScale
             key={entry.href}

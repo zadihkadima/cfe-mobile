@@ -1,4 +1,6 @@
 import { Alert, Text, View } from "react-native";
+import { useCallback } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useRouter } from "expo-router";
 import { LogOut, MonitorSmartphone, Smartphone } from "lucide-react-native";
@@ -123,6 +125,15 @@ export function SessionsScreen() {
   const query = useSessions();
   const revoke = useRevokeSession();
   const revokeAll = useRevokeAllSessions();
+  const insets = useSafeAreaInsets();
+
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
 
   const confirmRevokeAll = () => {
     Alert.alert(
@@ -161,8 +172,11 @@ export function SessionsScreen() {
   };
 
   return (
-    <SharedLayout title="Active sessions">
-      <View className="px-4 pt-2">
+    <SharedLayout title="Active sessions" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+      <View
+        className="px-4 pt-2"
+        style={{ paddingTop: insets.top + 8 }}
+      >
         <Text className="mb-4 text-xs text-text-secondary dark:text-dark-text-secondary">
           Each row is a device signed in to this account. If you do not recognise one, sign it out
           and change your password.

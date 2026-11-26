@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useCallback, useState } from "react";
 import { ActivityIndicator, Switch, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ShieldCheck } from "lucide-react-native";
 import { useTheme } from "@/design-system/theme/useTheme";
@@ -9,6 +10,7 @@ import { Icon } from "@/design-system/ui";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
 import { PressableScale } from "@/design-system/ui/motion/PressableScale";
 import { useMyProfile } from "@/modules/user/hooks/useMyProfile";
+import { useRouter } from "expo-router";
 import {
   TwoFactorPasswordError,
   useSetTwoFactor,
@@ -19,6 +21,8 @@ export function SecurityScreen() {
   const { theme } = useTheme();
   const { data, isLoading, isError, error, refetch } = useMyProfile();
   const mutation = useSetTwoFactor();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
 
 
   const enabled = !!data?.two_factor_enabled;
@@ -35,10 +39,21 @@ export function SecurityScreen() {
     setFailure("");
   }, [enabled]);
 
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
+
   if (isLoading || isError) {
     return (
-      <SharedLayout title="Security">
-        <View className="p-4">
+      <SharedLayout title="Security" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+        <View
+          className="p-4"
+          style={{ paddingTop: insets.top + 8 }}
+        >
           <QueryState
             isLoading={isLoading}
             isError={isError}
@@ -68,8 +83,11 @@ export function SecurityScreen() {
   };
 
   return (
-    <SharedLayout title="Security">
-      <View className="p-4">
+    <SharedLayout title="Security" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+      <View
+        className="p-4"
+        style={{ paddingTop: insets.top + 8 }}
+      >
         <View className="rounded-2xl border border-border bg-surface p-4 dark:border-dark-border dark:bg-dark-surface">
           <View className="flex-row items-center">
             <View className="mr-4 h-11 w-11 items-center justify-center rounded-full bg-primary/10">

@@ -60,6 +60,9 @@ const baseConfig = {
       foregroundImage: "./assets/android-icon-foreground.png",
       backgroundImage: "./assets/android-icon-background.png",
       monochromeImage: "./assets/android-icon-monochrome.png",
+      // 58% keeps the mark inside the adaptive-icon safe zone on every
+      // launcher; the asset itself was re-rendered at this scale.
+      foregroundScale: 0.58,
     },
     predictiveBackGestureEnabled: false,
     // Kept for Play Console continuity: changing the bundle/package ID would

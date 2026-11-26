@@ -1,10 +1,14 @@
 import { Switch, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Bell } from "lucide-react-native";
 
 import { QueryState } from "@/core/components/QueryState";
 import { Icon } from "@/design-system/ui";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
+
+import { useCallback } from "react";
+import { useRouter } from "expo-router";
 
 import {
   usePushSettings,
@@ -74,13 +78,26 @@ function fallbackLabel(kind: string) {
 }
 
 export function PushNotificationsScreen() {
+  const router = useRouter();
   const { data, isLoading, isError, error, refetch } = usePushSettings();
   const save = useSavePushSettings();
+  const insets = useSafeAreaInsets();
+
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
 
   if (isLoading || isError || !data) {
     return (
-      <SharedLayout title="Push notifications">
-        <View className="p-4">
+      <SharedLayout title="Push notifications" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+        <View
+          className="p-4"
+          style={{ paddingTop: insets.top + 8 }}
+        >
           <QueryState
             isLoading={isLoading}
             isError={isError}

@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Check, Monitor, Moon, Sun } from "lucide-react-native";
 
@@ -12,6 +13,8 @@ import type { ThemeMode } from "@/design-system/theme/types";
 import { Icon } from "@/design-system/ui";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
 import { PressableScale } from "@/design-system/ui/motion/PressableScale";
+import { useRouter } from "expo-router";
+import { useCallback } from "react";
 
 const MODES: {
   value: ThemeMode;
@@ -80,11 +83,24 @@ function Swatches({
  * express what two controls express in seven.
  */
 export function AppearanceScreen() {
+  const router = useRouter();
   const { theme, mode, setMode, name, setName } = useTheme();
+  const insets = useSafeAreaInsets();
+
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
 
   return (
-    <SharedLayout title="Appearance">
-      <View className="px-4 pt-2">
+    <SharedLayout title="Appearance" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+      <View
+        className="px-4 pt-2"
+        style={{ paddingTop: insets.top + 8 }}
+      >
         <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-dark-text-muted">
           Colour scheme
         </Text>

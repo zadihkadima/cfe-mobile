@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useSelector } from "react-redux";
 
@@ -8,6 +9,7 @@ import { RootState } from "@/core/store";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
 import { PressableScale } from "@/design-system/ui/motion/PressableScale";
 import { DateField } from "@/design-system/ui/input/DateField";
+import { useRouter } from "expo-router";
 
 import { downloadReportCsv, ReportSummary, useReportSummary } from "../api/reports";
 
@@ -147,6 +149,8 @@ export function ReportsScreen() {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [exporting, setExporting] = useState(false);
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   // Recomputed only when the preset changes, so the query key stays stable
   // between renders. Deriving "now" inline would change the key on every
@@ -164,9 +168,20 @@ export function ReportsScreen() {
 
   const query = useReportSummary(range.from, range.to);
 
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
+
   return (
-    <SharedLayout title="Reports">
-      <View className="px-4 pt-2">
+    <SharedLayout title="Reports" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+      <View
+        className="px-4 pt-2"
+        style={{ paddingTop: insets.top + 8 }}
+      >
         <View className="mb-4 flex-row">
           {PRESETS.map((preset) => (
             <PressableScale

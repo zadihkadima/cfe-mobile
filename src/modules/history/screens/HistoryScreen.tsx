@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { View, Text, TextInput, Pressable, ActivityIndicator } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useRouter } from "expo-router";
 
@@ -126,9 +127,17 @@ export function HistoryScreen() {
 
   const recordRoute = record ? lookupRoute(record) : null;
 
+  // The shell reserves the top inset but not the bottom one, so without this
+  // the "Load older" button sits under the Android system navigation bar and
+  // its lower half is outside the touchable area.
+  const insets = useSafeAreaInsets();
+
   return (
     <SharedLayout title="History">
-      <View className="gap-3 px-4 pt-2">
+      <View
+        className="gap-3 px-4 pt-2"
+        style={{ paddingBottom: 32 + insets.bottom }}
+      >
         {person ? (
           <View className="flex-row items-center justify-between rounded-lg border border-border px-3 py-2 dark:border-dark-border">
             <View className="flex-1 pr-2">

@@ -18,12 +18,18 @@ import { clientMenu } from "../navigation/menuData";
 import { managerMenu } from "../navigation/menuData";
 import { adminMenu } from "../navigation/menuData";
 
+type BackButton = {
+  onPress(): void;
+  label: string;
+};
+
 interface Props extends PropsWithChildren {
   title: string;
   scroll?: boolean;
   refreshing?: boolean;
   onRefresh?(): void;
   breadcrumbs?: BreadcrumbItem[];
+  backButton?: BackButton;
 }
 
 export function SharedLayout({
@@ -35,6 +41,7 @@ export function SharedLayout({
   refreshing = false,
   onRefresh,
   breadcrumbs = [],
+  backButton,
 }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const user = useSelector((state: RootState) => state.auth.user);
@@ -70,6 +77,7 @@ export function SharedLayout({
       <View className="flex-1 bg-background dark:bg-dark-background">
         <AppHeader
           onMenu={() => setDrawerOpen(true)}
+          onBack={backButton?.onPress}
         />
 
         {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}

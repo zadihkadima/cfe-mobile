@@ -1,5 +1,7 @@
 import { View, Text, Pressable } from "react-native";
 
+import clsx from "clsx";
+
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 
@@ -20,6 +22,21 @@ const OUTCOME_LABELS: Record<HistoryEntry["outcome"], string> = {
   denied: "Denied",
   failure: "Failed",
   rejected: "Rejected",
+};
+
+/**
+ * Semantic tone per outcome — one choice covers both light and dark.
+ *
+ * Each tone pairs a subtle background with its full-strength foreground so
+ * contrast holds in both themes. Composing opacity over an unknown backdrop
+ * is the usual shortcut here and it produces muddy fills that fail contrast
+ * checks in dark mode specifically.
+ */
+const OUTCOME_TONES: Record<HistoryEntry["outcome"], string> = {
+  success: "bg-success-subtle dark:bg-dark-success-subtle text-success dark:text-dark-success",
+  denied: "bg-warning-subtle dark:bg-dark-warning-subtle text-warning dark:text-dark-warning",
+  failure: "bg-danger-subtle dark:bg-dark-danger-subtle text-danger dark:text-dark-danger",
+  rejected: "bg-info-subtle dark:bg-dark-info-subtle text-info dark:text-dark-info",
 };
 
 function when(value: string): string {
@@ -48,7 +65,6 @@ export function HistoryList({ entries }: { entries: HistoryEntry[] }) {
   return (
     <View className="gap-2">
       {entries.map((entry, index) => {
-        const denied = entry.outcome === "denied";
         const action = describeAction(entry);
         const route = historyRoute(entry);
 
@@ -62,15 +78,14 @@ export function HistoryList({ entries }: { entries: HistoryEntry[] }) {
                 {action}
               </Text>
 
-              {/* Denied attempts are the entries this screen exists for, so
-                  they are marked rather than left to be spotted in a column of
-                  otherwise identical rows. */}
+              {/* Each outcome gets a distinct pill badge so the column is
+                  scannable at a glance. The semantic tones carry both the
+                  background and foreground for both themes. */}
               <Text
-                className={
-                  denied
-                    ? "text-xs font-semibold text-error"
-                    : "text-xs text-text-secondary"
-                }
+                className={clsx(
+                  "text-xs font-semibold rounded-full px-2 py-0.5",
+                  OUTCOME_TONES[entry.outcome],
+                )}
               >
                 {OUTCOME_LABELS[entry.outcome]}
               </Text>
