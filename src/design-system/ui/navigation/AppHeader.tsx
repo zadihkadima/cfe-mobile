@@ -231,21 +231,7 @@ export function AppHeader({
             (History, Settings, ...) carry their own back or home entry, while
             nested screens such as Security or Appearance land here from a
             settings hub and need a visible way back. */}
-        {onBack ? (
-          <Pressable
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel="Back"
-            className="mr-3"
-          >
-            <View
-              className="w-10 h-10 rounded-full items-center justify-center bg-surface dark:bg-dark-surface border border-border dark:border-dark-border"
-            >
-              <ArrowLeft size={18} color={theme.colors.textMuted} />
-            </View>
-          </Pressable>
-        ) : null}
-
+        
         <IconButton onPress={onMenu} label="Open menu">
           <Menu
             size={24}

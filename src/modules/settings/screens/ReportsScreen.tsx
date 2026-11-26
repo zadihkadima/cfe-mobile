@@ -179,7 +179,7 @@ export function ReportsScreen() {
   return (
     <SharedLayout title="Reports" backButton={{ onPress: handleBack, label: "Back to settings" }}>
       <View
-        className="px-4 pt-2"
+        className="px-3 pt-2"
         style={{ paddingTop: insets.top + 8 }}
       >
         <View className="mb-4 flex-row">
@@ -189,8 +189,8 @@ export function ReportsScreen() {
               onPress={() => { setDays(preset.days); setCustomRange(false); }}
               className={
                 !customRange && days === preset.days
-                  ? "mr-2 rounded-full bg-primary px-4 py-2"
-                  : "mr-2 rounded-full border border-border px-4 py-2 dark:border-dark-border"
+                  ? "mr-1 rounded-full bg-primary px-4 py-2"
+                  : "mr-1 rounded-full border border-border px-4 py-2 dark:border-dark-border"
               }
             >
               <Text
@@ -211,7 +211,7 @@ export function ReportsScreen() {
               setToDate(toDateOnly(now));
               setCustomRange(true);
             }}
-            className={customRange && fromDate.endsWith("-01-01") ? "mr-2 rounded-full bg-primary px-4 py-2 dark:bg-dark-primary" : "mr-2 rounded-full border border-border px-4 py-2 dark:border-dark-border"}
+            className={customRange && fromDate.endsWith("-01-01") ? "mr-1 rounded-full bg-primary px-4 py-2 dark:bg-dark-primary" : "mr-1 rounded-full border border-border px-4 py-2 dark:border-dark-border"}
           >
             <Text className={customRange && fromDate.endsWith("-01-01") ? "text-xs font-semibold text-white" : "text-xs font-semibold text-text-secondary dark:text-dark-text-secondary"}>This year</Text>
           </PressableScale>

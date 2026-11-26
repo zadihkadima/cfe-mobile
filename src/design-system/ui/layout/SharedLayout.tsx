@@ -77,8 +77,16 @@ export function SharedLayout({
       <View className="flex-1 bg-background dark:bg-dark-background">
         <AppHeader
           onMenu={() => setDrawerOpen(true)}
-          onBack={backButton?.onPress}
         />
+
+      {backButton && (
+        <View className="py-2 pl-4">
+          <Pressable onPress={backButton.onPress} className="flex-row items-center gap-1.5">
+            <ArrowLeft size={16} color={theme.colors.primary} />
+            <Text className="text-primary">{backButton.label}</Text>
+          </Pressable>
+        </View>
+      )}
 
         {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
 

@@ -299,7 +299,7 @@ export function NotificationsScreen({
   return (
     <SharedLayout
       title="Notifications"
-      breadcrumbs={[
+      breadcrumbs={backButton={{ onPress: () => { if (router.canGoBack()) router.back(); else router.replace('/'); }, label: 'Back' }},[
         { label: "Home", href: "/" },
         { label: "Notifications" },
       ]}
