@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react-native";
 
+import { useSelector } from "react-redux";
 import { RootState } from "@/core/store";
 import { Icon } from "@/design-system/ui";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
