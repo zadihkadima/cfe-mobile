@@ -1,8 +1,10 @@
 import { ArrowLeft } from "lucide-react-native";
 import React, { PropsWithChildren, useState } from "react";
 import {
+  Pressable,
   RefreshControl,
   ScrollView,
+  Text,
   View,
 } from "react-native";
 
