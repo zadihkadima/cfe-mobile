@@ -82,7 +82,7 @@ export function SharedLayout({
       {backButton && (
         <View className="py-2 pl-4">
           <Pressable onPress={backButton.onPress} className="flex-row items-center gap-1.5">
-            <ArrowLeft size={16} color={theme.colors.primary} />
+            <ArrowLeft size={16} color="#2563EB" />
             <Text className="text-primary">{backButton.label}</Text>
           </Pressable>
         </View>
