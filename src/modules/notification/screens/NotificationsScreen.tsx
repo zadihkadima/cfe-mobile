@@ -296,6 +296,8 @@ export function NotificationsScreen({
     return content;
   }
 
+  const router = useRouter();
+
   return (
     <SharedLayout
       title="Notifications"

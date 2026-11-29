@@ -92,7 +92,7 @@ async function resolveToken(): Promise<string | null> {
       description: "Push notifications for workspace conversations",
       enableLights: true,
       enableVibrate: true,
-      lockScreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
     });
 
     // Also create the default channel for other notifications
