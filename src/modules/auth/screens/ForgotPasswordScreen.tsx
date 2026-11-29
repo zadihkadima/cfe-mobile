@@ -23,7 +23,7 @@ export function ForgotPasswordScreen() {
   const [message, setMessage] = useState("");
 
   const mutation = useMutation({
-    mutationFn: async () => forgotPasswordRequest(email.trim()),
+    mutationFn: async () => forgotPasswordRequest(email.trim().toLowerCase()),
     onSuccess: () => {
       setMessage("If your account exists, a reset email has been sent.");
     },
