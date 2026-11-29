@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Text, View } from "react-native";
+import { Text, View, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useSelector } from "react-redux";
@@ -177,12 +177,17 @@ export function ReportsScreen() {
   }, [router]);
 
   return (
-    <SharedLayout title="Reports" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+    <SharedLayout title="Reports" backButton={{ onPress: handleBack, variant: "icon" }}>
       <View
         className="px-3 pt-2"
         style={{ paddingTop: insets.top + 8 }}
       >
-        <View className="mb-4 flex-row">
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingRight: 16 }}
+          className="mb-4"
+        >
           {PRESETS.map((preset) => (
             <PressableScale
               key={preset.days}
@@ -221,7 +226,7 @@ export function ReportsScreen() {
           >
             <Text className={customRange && !fromDate.endsWith("-01-01") ? "text-xs font-semibold text-white" : "text-xs font-semibold text-text-secondary dark:text-dark-text-secondary"}>Custom</Text>
           </PressableScale>
-        </View>
+        </ScrollView>
 
         {customRange ? (
           <View className="mb-4 rounded-2xl border border-border bg-surface p-4 dark:border-dark-border dark:bg-dark-surface">

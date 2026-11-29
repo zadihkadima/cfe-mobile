@@ -96,7 +96,7 @@ export function AppearanceScreen() {
   }, [router]);
 
   return (
-    <SharedLayout title="Appearance" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+    <SharedLayout title="Appearance" backButton={{ onPress: handleBack, variant: "icon" }}>
       <View
         className="px-4 pt-2"
         style={{ paddingTop: insets.top + 8 }}

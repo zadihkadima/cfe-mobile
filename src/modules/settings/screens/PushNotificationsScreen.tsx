@@ -93,7 +93,7 @@ export function PushNotificationsScreen() {
 
   if (isLoading || isError || !data) {
     return (
-      <SharedLayout title="Push notifications" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+      <SharedLayout title="Push notifications" backButton={{ onPress: handleBack, variant: "icon" }}>
         <View
           className="p-4"
           style={{ paddingTop: insets.top + 8 }}
@@ -121,7 +121,7 @@ export function PushNotificationsScreen() {
   };
 
   return (
-    <SharedLayout title="Push notifications">
+    <SharedLayout title="Push notifications" backButton={{ onPress: handleBack, variant: "icon" }}>
       <View className="px-4 pt-2">
         <Text className="mb-4 text-xs text-text-secondary dark:text-dark-text-secondary">
           Choose what may reach you when the app is closed. Everything still

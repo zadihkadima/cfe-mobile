@@ -172,7 +172,7 @@ export function SessionsScreen() {
   };
 
   return (
-    <SharedLayout title="Active sessions" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+    <SharedLayout title="Active sessions" backButton={{ onPress: handleBack, variant: "icon" }}>
       <View
         className="px-4 pt-2"
         style={{ paddingTop: insets.top + 8 }}

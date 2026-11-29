@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useTheme } from "@/design-system/theme/useTheme";
 
-
+import { useRouter } from "expo-router";
 import { useSelector } from "react-redux";
 
 import { QueryState } from "@/core/components/QueryState";
@@ -111,8 +111,17 @@ function Field({
 
 export function SettingsScreen() {
   const { theme } = useTheme();
+  const router = useRouter();
   const user = useSelector((state: RootState) => state.auth.user);
   const isAdmin = user?.role === "admin";
+
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
 
   const { data, isLoading, isError, error, refetch } = useFirmSettings();
   const admins = useFirmAdmins(isAdmin);
@@ -172,6 +181,7 @@ export function SettingsScreen() {
     <SharedLayout
       title="Settings"
       breadcrumbs={[{ label: "Home", href: "/" }, { label: "Settings" }]}
+      backButton={{ onPress: handleBack, variant: "icon" }}
     >
       <QueryState
         isLoading={isLoading}

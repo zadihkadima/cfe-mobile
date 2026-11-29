@@ -23,7 +23,9 @@ import { adminMenu } from "../navigation/menuData";
 
 type BackButton = {
   onPress(): void;
-  label: string;
+  label?: string;
+  /** "pill" shows a rounded pill with text; "icon" shows a compact circular arrow button. */
+  variant?: "pill" | "icon";
 };
 
 interface Props extends PropsWithChildren {
@@ -84,10 +86,60 @@ export function SharedLayout({
 
       {backButton && (
         <View className="py-2 pl-4">
-          <Pressable onPress={backButton.onPress} className="flex-row items-center gap-1.5">
-            <ArrowLeft size={16} color="#2563EB" />
-            <Text className="text-primary">{backButton.label}</Text>
-          </Pressable>
+          {backButton.variant === "icon" ? (
+            <Pressable
+              onPress={backButton.onPress}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                alignItems: "center",
+                justifyContent: "center",
+                borderWidth: 1,
+                borderColor: "rgba(255,255,255,0.12)",
+                backgroundColor: "rgba(255,255,255,0.06)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.18,
+                shadowRadius: 2,
+                elevation: 2,
+              }}
+            >
+              <ArrowLeft size={18} color="#2563EB" />
+            </Pressable>
+          ) : (
+            <Pressable
+              onPress={backButton.onPress}
+              accessibilityRole="button"
+              accessibilityLabel={backButton.label ?? "Go back"}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                alignSelf: "flex-start",
+                gap: 6,
+                paddingHorizontal: 14,
+                paddingVertical: 7,
+                borderRadius: 999,
+                borderWidth: 1,
+                borderColor: "rgba(255,255,255,0.12)",
+                backgroundColor: "rgba(255,255,255,0.06)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.15,
+                shadowRadius: 2,
+                elevation: 2,
+              }}
+            >
+              <ArrowLeft size={16} color="#2563EB" />
+              {backButton.label ? (
+                <Text className="text-primary" style={{ fontSize: 14 }}>
+                  {backButton.label}
+                </Text>
+              ) : null}
+            </Pressable>
+          )}
         </View>
       )}
 

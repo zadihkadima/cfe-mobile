@@ -49,7 +49,7 @@ export function SecurityScreen() {
 
   if (isLoading || isError) {
     return (
-      <SharedLayout title="Security" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+      <SharedLayout title="Security" backButton={{ onPress: handleBack, variant: "icon" }}>
         <View
           className="p-4"
           style={{ paddingTop: insets.top + 8 }}
@@ -83,7 +83,7 @@ export function SecurityScreen() {
   };
 
   return (
-    <SharedLayout title="Security" backButton={{ onPress: handleBack, label: "Back to settings" }}>
+    <SharedLayout title="Security" backButton={{ onPress: handleBack, variant: "icon" }}>
       <View
         className="p-4"
         style={{ paddingTop: insets.top + 8 }}

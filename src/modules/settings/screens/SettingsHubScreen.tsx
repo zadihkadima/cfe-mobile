@@ -130,7 +130,7 @@ export function SettingsHubScreen() {
   }, [router]);
 
   return (
-    <SharedLayout title="Settings" backButton={{ onPress: handleBack, label: "Back to profile" }}>
+    <SharedLayout title="Settings" backButton={{ onPress: handleBack, label: "Back to profile", variant: "pill" }}>
       <View
         className="px-4 pt-2"
         style={{ paddingTop: insets.top + 8 }}

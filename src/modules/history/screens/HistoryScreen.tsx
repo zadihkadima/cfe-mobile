@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { View, Text, TextInput, Pressable, ActivityIndicator } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -69,6 +69,14 @@ export function HistoryScreen() {
   const router = useRouter();
   const [term, setTerm] = useState("");
 
+  const handleBack = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/user/settings");
+    }
+  }, [router]);
+
   const [kind, setKind] = useState<KindFilter>("any");
 
   // The person the trail is currently scoped to, once one has been picked.
@@ -133,7 +141,7 @@ export function HistoryScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <SharedLayout title="History">
+    <SharedLayout title="History" backButton={{ onPress: handleBack, variant: "icon" }}>
       <View
         className="gap-3 px-4 pt-2"
         style={{ paddingBottom: 32 + insets.bottom }}
