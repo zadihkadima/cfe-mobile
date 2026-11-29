@@ -1,17 +1,19 @@
 import { useCallback, useMemo, useState } from "react";
-import { Text, View, ScrollView } from "react-native";
+import { Text, View, ScrollView, Alert } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useSelector } from "react-redux";
+import { Share2 } from "lucide-react-native";
 
 import { QueryState } from "@/core/components/QueryState";
 import { RootState } from "@/core/store";
+import { Icon } from "@/design-system/ui";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
 import { PressableScale } from "@/design-system/ui/motion/PressableScale";
 import { DateField } from "@/design-system/ui/input/DateField";
 import { useRouter } from "expo-router";
 
-import { downloadReportCsv, ReportSummary, useReportSummary } from "../api/reports";
+import { downloadReportCsv, shareReportCsv, ReportSummary, useReportSummary } from "../api/reports";
 
 /**
  * The ranges people actually ask for.
@@ -149,6 +151,7 @@ export function ReportsScreen() {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [exporting, setExporting] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -237,16 +240,41 @@ export function ReportsScreen() {
         ) : null}
 
         {role === "admin" ? (
-          <PressableScale
-            disabled={exporting}
-            onPress={() => {
-              setExporting(true);
-              void downloadReportCsv(range.from, range.to).finally(() => setExporting(false));
-            }}
-            className="mb-4 items-center rounded-xl bg-primary px-4 py-3 dark:bg-dark-primary"
-          >
-            <Text className="font-semibold text-white">{exporting ? "Preparing CSV…" : "Download CSV"}</Text>
-          </PressableScale>
+          <View className="mb-4 flex-row gap-2">
+            <PressableScale
+              disabled={exporting}
+              onPress={() => {
+                setExporting(true);
+                void downloadReportCsv(range.from, range.to)
+                  .catch((err) => {
+                    Alert.alert("Error", "Failed to download CSV. Please try again.");
+                    console.error("Download CSV error:", err);
+                  })
+                  .finally(() => setExporting(false));
+              }}
+              className="flex-1 items-center rounded-xl bg-primary px-4 py-3 dark:bg-dark-primary"
+            >
+              <Text className="font-semibold text-white">
+                {exporting ? "Downloading…" : "Download CSV"}
+              </Text>
+            </PressableScale>
+
+            <PressableScale
+              disabled={sharing}
+              onPress={() => {
+                setSharing(true);
+                void shareReportCsv(range.from, range.to)
+                  .catch((err) => {
+                    Alert.alert("Error", "Failed to share CSV. Please try again.");
+                    console.error("Share CSV error:", err);
+                  })
+                  .finally(() => setSharing(false));
+              }}
+              className="items-center justify-center rounded-xl border-2 border-primary px-4 py-3 dark:border-dark-primary"
+            >
+              <Icon as={Share2} size="md" tone="primary" />
+            </PressableScale>
+          </View>
         ) : null}
 
         <QueryState

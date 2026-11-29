@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/design-system/theme/useTheme";
 
 import { useRouter } from "expo-router";
@@ -114,6 +115,7 @@ export function SettingsScreen() {
   const router = useRouter();
   const user = useSelector((state: RootState) => state.auth.user);
   const isAdmin = user?.role === "admin";
+  const insets = useSafeAreaInsets();
 
   const handleBack = useCallback(() => {
     if (router.canGoBack()) {
@@ -277,6 +279,7 @@ export function SettingsScreen() {
               className={`mt-6 items-center rounded-xl bg-primary px-4 py-3.5 ${
                 !changed.length || update.isPending ? "opacity-40" : ""
               }`}
+              style={{ marginBottom: insets.bottom + 24 }}
             >
               <Text className="font-semibold text-white">
                 {update.isPending

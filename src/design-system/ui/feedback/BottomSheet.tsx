@@ -112,7 +112,7 @@ export function BottomSheet({
             </View>
           ) : null}
 
-          <Body {...(scrollable ? { showsVerticalScrollIndicator: false } : {})}>{children}</Body>
+          <Body {...(scrollable ? { showsVerticalScrollIndicator: false, keyboardShouldPersistTaps: "handled" } : {})}>{children}</Body>
         </Animated.View>
       </View>
     </Modal>

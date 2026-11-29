@@ -204,7 +204,8 @@ export function SessionsScreen() {
           {(query.data?.length ?? 0) > 1 ? (
             <PressableScale
               onPress={confirmRevokeAll}
-              className="mt-2 flex-row items-center justify-center rounded-2xl border border-danger/40 p-4"
+              className="mt-2 flex-row items-center justify-center rounded-2xl border-2 border-danger/40 p-4"
+              style={{ marginBottom: insets.bottom + 24 }}
             >
               <Icon as={LogOut} size="sm" tone="danger" />
 
