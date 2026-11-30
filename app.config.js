@@ -68,6 +68,7 @@ const baseConfig = {
     // Kept for Play Console continuity: changing the bundle/package ID would
     // orphan existing installs and break FCM registration.
     package: "com.sayeedkhalshi.cfemobile",
+    versionCode: 18,
   },
   web: {
     favicon: "./assets/favicon.png",
