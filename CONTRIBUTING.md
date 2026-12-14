@@ -132,9 +132,9 @@ package ID, iOS bundle ID, or deep-link scheme.
 
 | Build | App name | Scheme | Android package |
 | ----- | -------- | ------ | --------------- |
-| Development | CFE Mobile Dev | `cfe-dev` | `com.sayeedkhalshi.cfemobile.dev` |
-| Preview | CFE Mobile Preview | `cfe-preview` | `com.sayeedkhalshi.cfemobile.preview` |
-| Production | CFE Mobile | `cfe` | `com.sayeedkhalshi.cfemobile` |
+| Development | CFE Portal Dev | `cfe-dev` | `com.sayeedkhalshi.cfemobile.dev` |
+| Preview | CFE Portal Preview | `cfe-preview` | `com.sayeedkhalshi.cfemobile.preview` |
+| Production | CFE Portal | `cfe` | `com.sayeedkhalshi.cfemobile` |
 
 For a local Android development build, run `npm run android`. It sets
 `APP_VARIANT=development` and targets Gradle's `developmentDebug` variant; do
