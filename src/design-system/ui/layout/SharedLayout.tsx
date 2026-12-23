@@ -59,11 +59,12 @@ export function SharedLayout({
   const unread = useUnread();
 
   const unreadMessages = unread.forKind("message");
+  const unreadMessageNotifications = unread.forNotificationKind("message");
 
   // Messages have their own entry in the drawer, so counting them here as well
   // would light up two rows for one new message.
   const unreadNotifications = Math.max(
-    (notifications?.unread ?? 0) - unreadMessages,
+    (notifications?.unread ?? 0) - unreadMessageNotifications,
     0,
   );
 

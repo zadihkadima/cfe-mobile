@@ -112,6 +112,10 @@ export function resolveEntityRoute(
     return id ? `/user/admin/clients/${id}` : null;
   }
 
+  if (entityType === "direct_message") {
+    return id ? `/user/direct-messages/${id}` : null;
+  }
+
   const section = workspaceSections[entityType];
 
   if (!section) {

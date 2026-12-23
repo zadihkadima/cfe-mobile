@@ -88,6 +88,15 @@ describe("resolveEntityRoute", () => {
     ).toBe("/user/messages");
   });
 
+  it("opens a direct conversation without inventing a workspace", () => {
+    expect(
+      resolveEntityRoute({
+        entity_type: "direct_message",
+        entity_id: "conversation-1",
+      }),
+    ).toBe("/user/direct-messages/conversation-1");
+  });
+
   it("returns nothing when the id is missing", () => {
     expect(
       resolveEntityRoute({ entity_type: "workspace", entity_id: "" }),

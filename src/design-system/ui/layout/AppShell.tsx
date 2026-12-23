@@ -64,10 +64,11 @@ export function AppShell({
   const unread = useUnread();
 
   const unreadMessages = unread.forKind("message");
+  const unreadMessageNotifications = unread.forNotificationKind("message");
 
   // Messages have their own drawer entry, so they are not counted twice here.
   const unreadNotifications = Math.max(
-    (notifications?.unread ?? 0) - unreadMessages,
+    (notifications?.unread ?? 0) - unreadMessageNotifications,
     0,
   );
 

@@ -11,6 +11,9 @@ export const WS_EVENTS = {
   MESSAGE_CREATED:
     "message.created",
 
+  DIRECT_MESSAGE_CREATED:
+    "direct_message.created",
+
   MESSAGE_UPDATED:
     "message.updated",
 

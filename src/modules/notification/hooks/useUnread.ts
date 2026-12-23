@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 
 import { queryKeys } from "@/core/query/queryKeys";
 import { RootState } from "@/core/store";
+import { getDirectMessageUnreadCount } from "@/modules/message/api/directApi";
 
 import { getUnreadByWorkspace } from "../api/api";
 import type { UnreadKind, UnreadSummary } from "../api/types";
@@ -24,11 +25,17 @@ import type { UnreadKind, UnreadSummary } from "../api/types";
 export function useUnread() {
   const signedIn = useSelector((state: RootState) => !!state.auth.user);
   const hydrated = useSelector((state: RootState) => state.auth.hydrated);
+  const role = useSelector((state: RootState) => state.auth.user?.role);
 
   const query = useQuery({
     queryKey: queryKeys.notifications.unreadByWorkspace,
     queryFn: getUnreadByWorkspace,
     enabled: hydrated && signedIn,
+  });
+  const directMessages = useQuery({
+    queryKey: queryKeys.directMessages.unread,
+    queryFn: getDirectMessageUnreadCount,
+    enabled: hydrated && signedIn && (role === "admin" || role === "manager"),
   });
 
   /*
@@ -80,8 +87,16 @@ export function useUnread() {
     [byWorkspace],
   );
 
-  /** How much is waiting of one kind, everywhere. This is the header badge. */
+  /** How much is waiting of one kind, everywhere, including direct messages. */
   const forKind = useCallback(
+    (kind: UnreadKind) =>
+      (summary.by_kind[kind] ?? 0) +
+      (kind === "message" ? (directMessages.data ?? 0) : 0),
+    [summary.by_kind, directMessages.data],
+  );
+
+  /** Message notifications already counted in the general notification feed. */
+  const forNotificationKind = useCallback(
     (kind: UnreadKind) => summary.by_kind[kind] ?? 0,
     [summary.by_kind],
   );
@@ -97,6 +112,7 @@ export function useUnread() {
     forWorkspace,
     forWorkspaceKind,
     forKind,
+    forNotificationKind,
     workspacesWithUnread,
     isLoading: query.isLoading,
   };

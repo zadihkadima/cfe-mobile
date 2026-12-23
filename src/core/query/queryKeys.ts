@@ -109,6 +109,14 @@ export const queryKeys = {
       ] as const,
   },
 
+  directMessages: {
+    all: ["direct-messages"] as const,
+    list: ["direct-messages", "list"] as const,
+    unread: ["direct-messages", "unread-count"] as const,
+    messages: (conversationId: string) =>
+      ["direct-messages", conversationId, "messages"] as const,
+  },
+
   tasks: {
     all: ["tasks"] as const,
 
