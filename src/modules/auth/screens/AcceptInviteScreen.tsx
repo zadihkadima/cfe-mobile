@@ -46,8 +46,7 @@ export function AcceptInviteScreen() {
       password: "",
       confirmPassword: "",
 
-      // Optional registration details. Left blank, the account is activated
-      // without them; they can be filled in later from the profile edit screen.
+      // Optional registration details can be completed later from the profile.
       date_of_birth: "",
       client_code: "",
       reason_for_consultation: "",
@@ -67,9 +66,16 @@ export function AcceptInviteScreen() {
         },
       ),
 
-    onSuccess: () => {
+    onSuccess: (result, variables) => {
       // Replace rather than push: the invitation is spent, and going back to
       // it would show a form that can now only fail.
+      if (result.status === "waiting_for_approval") {
+        router.replace({
+          pathname: "/auth/pre-onboarding",
+          params: { token: variables.token.trim() },
+        });
+        return;
+      }
       router.replace("/auth/login");
     },
   });
@@ -223,7 +229,7 @@ export function AcceptInviteScreen() {
               <ActivityIndicator color={theme.colors.textInverted} size="small" />
             ) : (
               <Text className="text-base font-semibold text-text-inverted">
-                Activate account
+                Accept invitation
               </Text>
             )}
           </TouchableOpacity>

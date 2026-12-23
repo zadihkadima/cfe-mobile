@@ -63,11 +63,11 @@ export const resetPasswordRequest = async (
 };
 
 /**
- * Activates an invited account.
+ * Accepts an invitation and reports whether client approval is still pending.
  *
  * The registration details are optional: a client may not know their code yet,
  * may not wish to say why they are consulting, and a birthdate is not needed
- * to activate an account. Each is sent only when filled, so an omitted field
+ * to accept an invitation. Each is sent only when filled, so an omitted field
  * reads as "not supplied" rather than "cleared".
  */
 export const acceptInviteRequest = async (
@@ -79,7 +79,10 @@ export const acceptInviteRequest = async (
     reason_for_consultation?: string;
   },
 ) => {
-  const res = await authApi.post("/auth/accept-invite", {
+  const res = await authApi.post<{
+    message: string;
+    status: "active" | "waiting_for_approval";
+  }>("/auth/accept-invite", {
     token,
     password,
     ...registration,

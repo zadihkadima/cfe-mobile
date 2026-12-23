@@ -4,9 +4,11 @@ import {
   Building2,
   Home,
   FolderKanban,
-	LockKeyhole,
+  LockKeyhole,
   Settings,
   Users,
+  UserPlus,
+  ClipboardCheck,
 } from "lucide-react-native";
 
 export const adminMenu = {
@@ -31,7 +33,7 @@ export const adminMenu = {
       href: "/user/admin/locked-accounts",
       icon: LockKeyhole,
     },
-    
+
     {
       title: "Workspaces",
       href: "/user/admin/workspaces",
@@ -42,6 +44,16 @@ export const adminMenu = {
       title: "Pending Invites",
       href: "/user/admin/invites/clients",
       icon: Users,
+    },
+    {
+      title: "Invite a Client",
+      href: "/user/onboarding/invite",
+      icon: UserPlus,
+    },
+    {
+      title: "Client Applications",
+      href: "/user/onboarding/applications",
+      icon: ClipboardCheck,
     },
   ],
 

@@ -47,6 +47,7 @@ function routePatterns(): RegExp[] {
 const EMAIL_LINK_PATHS = [
   "/auth/reset-password",
   "/auth/accept-invite/some-token",
+  "/auth/pre-onboarding",
 
   // Reachable without a token as well, because the handoff page tells anyone
   // whose deep link did not fire -- everyone on a desktop -- to open the app

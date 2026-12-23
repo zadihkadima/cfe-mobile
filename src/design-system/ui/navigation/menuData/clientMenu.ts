@@ -1,8 +1,4 @@
-import {
-  Home,
-  FolderKanban,
-  Settings,
-} from "lucide-react-native";
+import { Home, FolderKanban, Settings, UserPlus } from "lucide-react-native";
 
 export const clientMenu = {
   drawerItems: [
@@ -15,6 +11,11 @@ export const clientMenu = {
       title: "Workspaces",
       href: "/user/workspaces",
       icon: FolderKanban,
+    },
+    {
+      title: "Invite a Client",
+      href: "/user/onboarding/invite",
+      icon: UserPlus,
     },
   ],
 

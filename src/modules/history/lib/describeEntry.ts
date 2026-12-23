@@ -107,6 +107,12 @@ const PHRASES: Record<string, string> = {
   "POST /auth/logout": "Signed out",
   "POST /auth/refresh": "Renewed their session",
   "POST /auth/accept-invite": "Accepted their invitation",
+  "POST /auth/pre-onboarding/submit": "Submitted a client application",
+  "POST /onboarding/invitations": "Sent a prospective-client invitation",
+  "DELETE /onboarding/invitations/:id":
+    "Revoked a prospective-client invitation",
+  "POST /onboarding/applications/:id/approve": "Approved a client application",
+  "POST /onboarding/applications/:id/reject": "Rejected a client application",
   "POST /auth/forgot-password": "Asked for a password reset",
   "POST /auth/reset-password": "Reset their password",
   "POST /auth/two-factor/verify": "Completed two-factor authentication",
@@ -120,7 +126,8 @@ const PHRASES: Record<string, string> = {
   "PATCH /admin/firm": "Updated firm settings",
   "POST /workspaces/:id/files/upload": "Uploaded a file",
   "POST /workspaces/:id/files/:file_id/reupload": "Replaced a file",
-  "POST /workspaces/:id/file-requests/:file_request_id/fulfil": "Fulfilled a file request",
+  "POST /workspaces/:id/file-requests/:file_request_id/fulfil":
+    "Fulfilled a file request",
   "PATCH /workspaces/:id/messages/read": "Marked messages read",
   "PATCH /workspaces/:id/notifications/:kind/read": "Marked notifications read",
   "PATCH /notifications/read-all": "Marked all notifications read",
@@ -215,7 +222,9 @@ export function historyRoute(entry: HistoryEntry): string | null {
       // Everything else lives inside a workspace and is reached through the tab
       // that lists it. There is no detail screen for a single task or message
       // to open, and the tab is where the reader was heading anyway.
-      return workspace ? `/user/admin/workspaces/${workspace}/${TABS[kind]}` : null;
+      return workspace
+        ? `/user/admin/workspaces/${workspace}/${TABS[kind]}`
+        : null;
   }
 }
 
