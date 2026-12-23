@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { useQueryClient } from "@tanstack/react-query";
@@ -85,7 +86,7 @@ function NotificationRow({
 
   return (
     <Pressable
-      className="flex-row items-start gap-3 rounded-2xl px-3 py-3 active:bg-muted dark:active:bg-dark-muted"
+      className="active:bg-muted dark:active:bg-dark-muted flex-row items-start gap-3 rounded-2xl px-3 py-3"
       // A row with nowhere to go should not respond to a tap at all, rather
       // than press and stay put, which reads as a broken screen.
       disabled={!href && !unread}
@@ -193,6 +194,48 @@ export function NotificationsScreen({
   const queryClient = useQueryClient();
   const { data, isLoading, isError, error, refetch } = useNotifications();
 
+  /*
+   * Opening the Notifications section is the read action for its general feed.
+   * Mark the cache immediately so the drawer/header bubble cannot linger while
+   * the request is in flight, then reconcile from the server.
+   */
+  useEffect(() => {
+    queryClient.setQueryData<NotificationListResponse>(
+      queryKeys.notifications.all,
+      (previous) =>
+        previous
+          ? {
+              ...previous,
+              unread: 0,
+              items: previous.items.map((item) =>
+                item.read_at
+                  ? item
+                  : { ...item, read_at: new Date().toISOString() },
+              ),
+            }
+          : previous,
+    );
+
+    void markAllNotificationsRead()
+      .then(() =>
+        Promise.all([
+          queryClient.invalidateQueries({
+            queryKey: queryKeys.notifications.all,
+          }),
+          queryClient.invalidateQueries({
+            queryKey: queryKeys.notifications.unreadByWorkspace,
+          }),
+        ]),
+      )
+      .catch(() => {
+        // A failed read receipt must not leave the server-side truth hidden.
+        // Refetch so a temporary optimistic clearing does not become permanent.
+        void queryClient.invalidateQueries({
+          queryKey: queryKeys.notifications.all,
+        });
+      });
+  }, [queryClient]);
+
   // Routes differ by tree: an administrator's workspace screens live under
   // /user/admin. Resolving without this sends them to a screen they cannot
   // open, which reads as a broken notification rather than a wrong link.
@@ -200,9 +243,14 @@ export function NotificationsScreen({
   const role: ViewerRole = user?.role ?? "client";
   const markAllRead = async () => {
     await markAllNotificationsRead();
-    await queryClient.invalidateQueries({
-      queryKey: queryKeys.notifications.all,
-    });
+    await Promise.all([
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.all,
+      }),
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.unreadByWorkspace,
+      }),
+    ]);
   };
 
   /*
@@ -263,7 +311,7 @@ export function NotificationsScreen({
             onPress={() => void markAllRead()}
             accessibilityRole="button"
             accessibilityLabel={`Mark all ${unread} notifications as read`}
-            className="rounded-full px-3 py-1.5 active:bg-muted dark:active:bg-dark-muted"
+            className="active:bg-muted dark:active:bg-dark-muted rounded-full px-3 py-1.5"
           >
             <Text className="text-sm font-semibold text-primary dark:text-dark-primary">
               Mark all read
@@ -278,14 +326,14 @@ export function NotificationsScreen({
         error={error}
         isEmpty={!data?.items.length}
         emptyMessage="You have no notifications."
-        onRetry={refetch}
+        onRetry={() => void refetch()}
       >
         {(data?.items ?? []).map((notification) => (
           <NotificationRow
             key={notification.id}
             notification={notification}
             role={role}
-            onToggleRead={toggleRead}
+            onToggleRead={(item) => void toggleRead(item)}
           />
         ))}
       </QueryState>
@@ -301,11 +349,14 @@ export function NotificationsScreen({
   return (
     <SharedLayout
       title="Notifications"
-      backButton={{ onPress: () => { if (router.canGoBack()) router.back(); else router.replace('/'); }, label: 'Back' }}
-      breadcrumbs={[
-        { label: "Home", href: "/" },
-        { label: "Notifications" },
-      ]}
+      backButton={{
+        onPress: () => {
+          if (router.canGoBack()) router.back();
+          else router.replace("/");
+        },
+        label: "Back",
+      }}
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Notifications" }]}
     >
       {content}
     </SharedLayout>
