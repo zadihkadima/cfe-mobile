@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 
 import { useManagerClient } from "@/modules/manager/hooks/client/useManagerClient";
 import { useDeleteManagerClient } from "@/modules/manager/hooks/client/useDeleteManagerClient";
+import { resendManagerClientInvite } from "@/modules/manager/api/client/api";
 
 import { AccountLockBanner } from "@/modules/admin/components/AccountLockBanner";
 import { ClientProfile } from "@/modules/admin/components/client/ClientProfile";
@@ -108,6 +109,7 @@ export function ManagerClientDetailScreen() {
 
       <ClientProfile
         client={client.data}
+        onSendActivationEmail={() => resendManagerClientInvite(id)}
       />
 
       <TouchableOpacity

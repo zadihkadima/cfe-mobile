@@ -1,20 +1,79 @@
 import React from "react";
 
 import {
+  ActivityIndicator,
+  Pressable,
   View,
   Text,
 } from "react-native";
 
+import * as Clipboard from "expo-clipboard";
+import { Copy, Mail } from "lucide-react-native";
+
 import { Client } from "@/modules/admin/api/client/types";
-import { Avatar, CopyableId } from "@/design-system/ui";
+import { Avatar, CopyableId, Icon, useToast } from "@/design-system/ui";
 
 type Props = {
   client: Client;
+  onSendActivationEmail?: () => Promise<void>;
 };
 
-export function ClientProfile({
-  client,
-}: Props) {
+export function ClientProfile({ client, onSendActivationEmail }: Props) {
+  const toast = useToast();
+
+  const copyDetails = async () => {
+    const details = [
+      ["Client ID", client.id],
+      ["Name", `${client.first_name} ${client.last_name}`.trim()],
+      ["Email", client.email],
+      ["Role", client.role],
+      ["Active", client.is_active ? "Yes" : "No"],
+      ["Invited", client.invited ? "Yes" : "No"],
+      ["Created", new Date(client.created_at).toLocaleDateString()],
+      ["Client code", client.client_code],
+      [
+        "Date of birth",
+        client.date_of_birth
+          ? new Date(`${client.date_of_birth}T00:00:00`).toLocaleDateString()
+          : undefined,
+      ],
+      ["Reason for consultation", client.reason_for_consultation],
+    ]
+      .filter((entry): entry is [string, string] => Boolean(entry[1]))
+      .map(([label, value]) => `${label}: ${value}`)
+      .join("\n");
+
+    try {
+      await Clipboard.setStringAsync(details);
+      toast.show("Client details copied.", { tone: "success" });
+    } catch {
+      toast.show("Could not copy client details. Please try again.", {
+        tone: "danger",
+      });
+    }
+  };
+
+  const [sendingActivationEmail, setSendingActivationEmail] =
+    React.useState(false);
+
+  const sendActivationEmail = async () => {
+    if (!onSendActivationEmail || sendingActivationEmail) {
+      return;
+    }
+
+    setSendingActivationEmail(true);
+    try {
+      await onSendActivationEmail();
+      toast.show("Activation email sent.", { tone: "success" });
+    } catch {
+      toast.show("Could not send the activation email. Please try again.", {
+        tone: "danger",
+      });
+    } finally {
+      setSendingActivationEmail(false);
+    }
+  };
+
   return (
     <View className="bg-surface dark:bg-dark-surface rounded-[12px] p-5 border border-border dark:border-dark-border">
       {/* Beside the name rather than above it. This card is the record of one
@@ -37,6 +96,17 @@ export function ClientProfile({
             {client.email}
           </Text>
         </View>
+
+        <Pressable
+          onPress={() => void copyDetails()}
+          accessibilityRole="button"
+          accessibilityLabel="Copy client details"
+          accessibilityHint="Copies the client details shown in this profile, excluding tax ID and Social Security number"
+          hitSlop={10}
+          className="ml-2 h-11 w-11 items-center justify-center rounded-full active:bg-muted dark:active:bg-dark-muted"
+        >
+          <Icon as={Copy} size="md" tone="muted" />
+        </Pressable>
       </View>
 
       {/* Under the name rather than among the fields below. It identifies the
@@ -133,6 +203,29 @@ export function ClientProfile({
             {client.reason_for_consultation}
           </Text>
         </View>
+      ) : null}
+
+      {client.invited && onSendActivationEmail ? (
+        <Pressable
+          onPress={() => void sendActivationEmail()}
+          disabled={sendingActivationEmail}
+          accessibilityRole="button"
+          accessibilityLabel="Send activation email"
+          accessibilityState={{
+            disabled: sendingActivationEmail,
+            busy: sendingActivationEmail,
+          }}
+          className="mt-4 h-12 flex-row items-center justify-center gap-2 rounded-xl bg-primary px-4 dark:bg-dark-primary"
+        >
+          {sendingActivationEmail ? (
+            <ActivityIndicator color="white" size="small" />
+          ) : (
+            <Icon as={Mail} size="sm" tone="inverted" />
+          )}
+          <Text className="font-semibold text-text-inverted">
+            {sendingActivationEmail ? "Sending..." : "Send activation email"}
+          </Text>
+        </Pressable>
       ) : null}
     </View>
   );

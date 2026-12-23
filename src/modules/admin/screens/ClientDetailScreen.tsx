@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 
 import { useClient } from "../hooks/client/useClient";
 import { useDeleteClient } from "../hooks/client/useDeleteClient";
+import { resendInvite } from "../api/users";
 
 import { AccountLockBanner } from "../components/AccountLockBanner";
 import { ClientProfile } from "../components/client/ClientProfile";
@@ -108,6 +109,7 @@ export function ClientDetailScreen() {
 
       <ClientProfile
         client={client.data}
+        onSendActivationEmail={() => resendInvite(id)}
       />
 
       <TouchableOpacity

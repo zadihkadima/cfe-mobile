@@ -67,3 +67,7 @@ export const deleteManagerClient = async (
 ): Promise<void> => {
   await api.delete(`/manager/clients/${id}`);
 };
+
+export const resendManagerClientInvite = async (id: string): Promise<void> => {
+  await api.post(`/manager/clients/${id}/resend-invite`);
+};
