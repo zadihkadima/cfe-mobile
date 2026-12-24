@@ -5,6 +5,7 @@ import {
   Users,
   UserPlus,
   ClipboardCheck,
+  Inbox,
 } from "lucide-react-native";
 
 export const managerMenu = {
@@ -23,6 +24,11 @@ export const managerMenu = {
       title: "Workspaces",
       href: "/user/workspaces",
       icon: FolderKanban,
+    },
+    {
+      title: "Public uploads",
+      href: "/user/manager/public-quick-uploads",
+      icon: Inbox,
     },
     {
       title: "Invite a Client",

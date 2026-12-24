@@ -9,6 +9,7 @@ import {
   Users,
   UserPlus,
   ClipboardCheck,
+  Inbox,
 } from "lucide-react-native";
 
 export const adminMenu = {
@@ -38,6 +39,11 @@ export const adminMenu = {
       title: "Workspaces",
       href: "/user/admin/workspaces",
       icon: FolderKanban,
+    },
+    {
+      title: "Public uploads",
+      href: "/user/admin/public-quick-uploads",
+      icon: Inbox,
     },
     // Single pending invites entry
     {
