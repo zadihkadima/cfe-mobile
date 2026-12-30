@@ -469,7 +469,7 @@ const messages =
           floating between the composer and the keyboard. */}
       <View
         style={{
-          paddingBottom: keyboardVisible ? 0 : insets.bottom,
+          paddingBottom: keyboardVisible ? 0 : Math.max(insets.bottom, 10),
         }}
       >
         <MessageInput

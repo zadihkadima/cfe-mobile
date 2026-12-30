@@ -35,9 +35,9 @@ beforeEach(() => {
 });
 
 describe("ClientProfile actions", () => {
-  it("copies visible client details without tax ID or Social Security number", async () => {
+  it("copies only the client email address", async () => {
     const view = await renderScreen(<ClientProfile client={client} />);
-    const copy = view.getByLabelText("Copy client details");
+    const copy = view.getByLabelText("Copy client email");
 
     await fireEvent.press(copy);
 
@@ -46,13 +46,7 @@ describe("ClientProfile actions", () => {
     });
 
     const copied = setStringAsync.mock.calls[0][0];
-    expect(copied).toContain("Client ID: client-1");
-    expect(copied).toContain("Name: Ada Lovelace");
-    expect(copied).toContain("Email: ada@example.test");
-    expect(copied).toContain("Invited: Yes");
-    expect(copied).toContain("Client code: CFE-0001");
-    expect(copied).not.toContain("TAX-SECRET");
-    expect(copied).not.toContain("SSN-SECRET");
+    expect(copied).toBe("ada@example.test");
   });
 
   it("offers activation email only for invited clients and invokes the action", async () => {

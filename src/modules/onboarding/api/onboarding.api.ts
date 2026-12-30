@@ -32,6 +32,8 @@ export interface ClientApplication {
   last_name: string;
   email: string;
   date_of_birth?: string;
+  social_security_number?: string;
+  filing_status?: string;
   client_code?: string;
   reason_for_consultation?: string;
   status: OnboardingStatus;
@@ -45,6 +47,8 @@ export interface ProspectiveApplicationRequest {
   last_name: string;
   password: string;
   date_of_birth?: string;
+  social_security_number?: string;
+  filing_status?: string;
   client_code?: string;
   reason_for_consultation?: string;
 }

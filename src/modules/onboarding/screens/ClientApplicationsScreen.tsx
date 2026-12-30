@@ -128,6 +128,12 @@ export function ClientApplicationsScreen() {
                     value={application.date_of_birth}
                   />
                 ) : null}
+                {application.filing_status ? (
+                  <Detail
+                    label="Filing status"
+                    value={application.filing_status.replaceAll("_", " ")}
+                  />
+                ) : null}
                 {application.client_code ? (
                   <Detail label="Client code" value={application.client_code} />
                 ) : null}

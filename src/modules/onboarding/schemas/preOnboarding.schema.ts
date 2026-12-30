@@ -17,6 +17,13 @@ export const preOnboardingSchema = z
         (value) => value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value),
         "Enter a date as YYYY-MM-DD",
       ),
+    social_security_number: z
+      .string()
+      .trim()
+      .regex(/^\d{3}-?\d{2}-?\d{4}$/, "Enter a 9-digit Social Security number"),
+    filing_status: z
+      .string()
+      .min(1, "Select a filing status"),
     client_code: z.string().max(100, "Client code is too long"),
     reason_for_consultation: z
       .string()

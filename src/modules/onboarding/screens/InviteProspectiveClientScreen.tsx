@@ -10,6 +10,10 @@ import {
 } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { MailPlus } from "lucide-react-native";
+import { Redirect } from "expo-router";
+import { useSelector } from "react-redux";
+
+import { RootState } from "@/core/store";
 
 import { FormInput } from "@/modules/auth/components/FormInput";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
@@ -28,6 +32,7 @@ const revocableStatuses: OnboardingStatus[] = [
 ];
 
 export function InviteProspectiveClientScreen() {
+  const role = useSelector((state: RootState) => state.auth.user?.role);
   const [email, setEmail] = useState("");
   const queryClient = useQueryClient();
   const toast = useToast();
@@ -59,6 +64,10 @@ export function InviteProspectiveClientScreen() {
       await queryClient.invalidateQueries({
         queryKey: ["onboarding", "invitations"],
       });
+
+      if (role !== "admin" && role !== "manager") {
+        return <Redirect href="/user/client" />;
+      }
     },
     onError: () => {
       toast.show("Could not revoke the invitation.", { tone: "danger" });
