@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, Lock } from "lucide-react-native";
 
 import { DateField } from "@/design-system/ui/input/DateField";
+import { Select } from "@/design-system/ui/input/Select";
 import { useTheme } from "@/design-system/theme/useTheme";
 import { AuthFormLayout } from "@/modules/auth/components/AuthFormLayout";
 import { CFELogo } from "@/modules/auth/components/CFELogo";
@@ -52,6 +53,8 @@ export function PreOnboardingScreen() {
       password: "",
       confirmPassword: "",
       date_of_birth: "",
+      social_security_number: "",
+      filing_status: "",
       client_code: "",
       reason_for_consultation: "",
     },
@@ -65,6 +68,9 @@ export function PreOnboardingScreen() {
         last_name: data.last_name.trim(),
         password: data.password,
         date_of_birth: data.date_of_birth || undefined,
+        social_security_number:
+          data.social_security_number.trim() || undefined,
+        filing_status: data.filing_status || undefined,
         client_code: data.client_code.trim() || undefined,
         reason_for_consultation:
           data.reason_for_consultation.trim() || undefined,
@@ -211,6 +217,56 @@ export function PreOnboardingScreen() {
                 value={field.value}
                 onChange={field.onChange}
                 error={errors.date_of_birth?.message}
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="social_security_number"
+            render={({ field }) => (
+              <FormInput
+                label="Social Security number"
+                placeholder="123-45-6789"
+                keyboardType="number-pad"
+                value={field.value}
+                onBlur={field.onBlur}
+                onChangeText={field.onChange}
+                error={errors.social_security_number?.message}
+                secureTextEntry
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="filing_status"
+            render={({ field }) => (
+              <Select
+                label="Filing status"
+                placeholder="Select filing status"
+                value={field.value}
+                onChange={field.onChange}
+                accessibilityLabel="Filing status"
+                options={[
+                  { value: "single", label: "Single" },
+                  {
+                    value: "married_filing_jointly",
+                    label: "Married filing jointly",
+                  },
+                  {
+                    value: "married_filing_separately",
+                    label: "Married filing separately",
+                  },
+                  {
+                    value: "head_of_household",
+                    label: "Head of household",
+                  },
+                  {
+                    value: "qualifying_surviving_spouse",
+                    label: "Qualifying surviving spouse",
+                  },
+                ]}
               />
             )}
           />

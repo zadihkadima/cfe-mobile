@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { useQueryClient } from "@tanstack/react-query";
@@ -56,6 +55,22 @@ function NotificationRow({
 
   const markReadAndOpen = async () => {
     if (unread) {
+      queryClient.setQueryData<NotificationListResponse>(
+        queryKeys.notifications.all,
+        (previous) =>
+          previous
+            ? {
+                ...previous,
+                unread: Math.max(0, previous.unread - 1),
+                items: previous.items.map((item) =>
+                  item.id === notification.id
+                    ? { ...item, read_at: new Date().toISOString() }
+                    : item,
+                ),
+              }
+            : previous,
+      );
+
       // Marking read must not gate the navigation. It used to be awaited
       // first, so a request that failed -- offline, or a token being
       // refreshed -- threw before router.push ran, and the notification
@@ -67,7 +82,23 @@ function NotificationRow({
           queryKey: queryKeys.notifications.all,
         });
       } catch {
-        // Left unread; the next open will try again.
+        // Restore this row only. The server did not accept the read receipt,
+        // so a failed open must not leave a different unread count or row state.
+        queryClient.setQueryData<NotificationListResponse>(
+          queryKeys.notifications.all,
+          (previous) =>
+            previous
+              ? {
+                  ...previous,
+                  unread: previous.unread + 1,
+                  items: previous.items.map((item) =>
+                    item.id === notification.id
+                      ? { ...item, read_at: undefined }
+                      : item,
+                  ),
+                }
+              : previous,
+        );
       }
     }
 
@@ -193,48 +224,6 @@ export function NotificationsScreen({
 }) {
   const queryClient = useQueryClient();
   const { data, isLoading, isError, error, refetch } = useNotifications();
-
-  /*
-   * Opening the Notifications section is the read action for its general feed.
-   * Mark the cache immediately so the drawer/header bubble cannot linger while
-   * the request is in flight, then reconcile from the server.
-   */
-  useEffect(() => {
-    queryClient.setQueryData<NotificationListResponse>(
-      queryKeys.notifications.all,
-      (previous) =>
-        previous
-          ? {
-              ...previous,
-              unread: 0,
-              items: previous.items.map((item) =>
-                item.read_at
-                  ? item
-                  : { ...item, read_at: new Date().toISOString() },
-              ),
-            }
-          : previous,
-    );
-
-    void markAllNotificationsRead()
-      .then(() =>
-        Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: queryKeys.notifications.all,
-          }),
-          queryClient.invalidateQueries({
-            queryKey: queryKeys.notifications.unreadByWorkspace,
-          }),
-        ]),
-      )
-      .catch(() => {
-        // A failed read receipt must not leave the server-side truth hidden.
-        // Refetch so a temporary optimistic clearing does not become permanent.
-        void queryClient.invalidateQueries({
-          queryKey: queryKeys.notifications.all,
-        });
-      });
-  }, [queryClient]);
 
   // Routes differ by tree: an administrator's workspace screens live under
   // /user/admin. Resolving without this sends them to a screen they cannot

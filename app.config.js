@@ -53,8 +53,8 @@ const baseConfig = {
 - is gitignored -- on an EAS builder it arrives as a file secret at a
 - path only that build knows, and the literal below would not exist.
      */
-    // googleServicesFile:
-    //   process.env.GOOGLE_SERVICES_JSON ?? "./google-services.json",
+    googleServicesFile:
+      process.env.GOOGLE_SERVICES_JSON ?? "./google-services.json",
     adaptiveIcon: {
       backgroundColor: "#E6F4FE",
       foregroundImage: "./assets/android-icon-foreground.png",

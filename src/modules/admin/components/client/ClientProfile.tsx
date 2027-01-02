@@ -21,33 +21,15 @@ type Props = {
 export function ClientProfile({ client, onSendActivationEmail }: Props) {
   const toast = useToast();
 
-  const copyDetails = async () => {
-    const details = [
-      ["Client ID", client.id],
-      ["Name", `${client.first_name} ${client.last_name}`.trim()],
-      ["Email", client.email],
-      ["Role", client.role],
-      ["Active", client.is_active ? "Yes" : "No"],
-      ["Invited", client.invited ? "Yes" : "No"],
-      ["Created", new Date(client.created_at).toLocaleDateString()],
-      ["Client code", client.client_code],
-      [
-        "Date of birth",
-        client.date_of_birth
-          ? new Date(`${client.date_of_birth}T00:00:00`).toLocaleDateString()
-          : undefined,
-      ],
-      ["Reason for consultation", client.reason_for_consultation],
-    ]
-      .filter((entry): entry is [string, string] => Boolean(entry[1]))
-      .map(([label, value]) => `${label}: ${value}`)
-      .join("\n");
-
+  const copyEmail = async () => {
+    if (!client.email) {
+      return;
+    }
     try {
-      await Clipboard.setStringAsync(details);
-      toast.show("Client details copied.", { tone: "success" });
+      await Clipboard.setStringAsync(client.email);
+      toast.show("Client email copied.", { tone: "success" });
     } catch {
-      toast.show("Could not copy client details. Please try again.", {
+      toast.show("Could not copy client email. Please try again.", {
         tone: "danger",
       });
     }
@@ -98,10 +80,10 @@ export function ClientProfile({ client, onSendActivationEmail }: Props) {
         </View>
 
         <Pressable
-          onPress={() => void copyDetails()}
+          onPress={() => void copyEmail()}
           accessibilityRole="button"
-          accessibilityLabel="Copy client details"
-          accessibilityHint="Copies the client details shown in this profile, excluding tax ID and Social Security number"
+          accessibilityLabel="Copy client email"
+          accessibilityHint="Copies only the client's email address"
           hitSlop={10}
           className="ml-2 h-11 w-11 items-center justify-center rounded-full active:bg-muted dark:active:bg-dark-muted"
         >

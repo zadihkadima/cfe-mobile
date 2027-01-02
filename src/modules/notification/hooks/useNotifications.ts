@@ -14,5 +14,7 @@ export function useNotifications() {
     queryKey: queryKeys.notifications.all,
     queryFn: getNotifications,
     enabled: hydrated && signedIn,
+    refetchOnMount: "always",
+    refetchInterval: 30_000,
   });
 }

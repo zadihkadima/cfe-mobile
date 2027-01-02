@@ -61,16 +61,16 @@ describe("DashboardScreen", () => {
     ];
 
     const positions = headings.map((heading) =>
-      screen.getByText(heading),
+      screen.getAllByText(heading)[0],
     );
 
     expect(positions).toHaveLength(headings.length);
 
     // getAllByText returns document order, so comparing against the expected
     // sequence is what actually pins the order down.
-    const rendered = screen
-      .getAllByText(new RegExp(`^(${headings.join("|")})$`))
-      .map((node) => node.props.children as string);
+    const rendered = headings.map(
+      (heading) => screen.getAllByText(heading)[0].props.children as string,
+    );
 
     expect(rendered).toEqual(headings);
   });

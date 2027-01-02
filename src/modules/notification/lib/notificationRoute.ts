@@ -116,6 +116,15 @@ export function resolveEntityRoute(
     return id ? `/user/direct-messages/${id}` : null;
   }
 
+  if (
+    entityType === "onboarding_invitation" ||
+    entityType === "onboarding_application"
+  ) {
+    return role === "client"
+      ? null
+      : "/user/onboarding/applications";
+  }
+
   const section = workspaceSections[entityType];
 
   if (!section) {

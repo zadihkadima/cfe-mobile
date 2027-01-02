@@ -149,6 +149,19 @@ export function LoginScreen() {
               )}
             </TouchableOpacity>
 
+            <Link href="/quick-upload" asChild>
+              <TouchableOpacity
+                className="mt-3 h-12 items-center justify-center rounded-2xl border border-primary bg-transparent dark:border-dark-primary"
+                activeOpacity={0.85}
+                accessibilityRole="link"
+                accessibilityLabel="Quick Upload"
+              >
+                <Text className="text-base font-semibold text-primary dark:text-dark-primary">
+                  Quick Upload
+                </Text>
+              </TouchableOpacity>
+            </Link>
+
             {loginError && (
               <View className="mt-4 flex-row items-center rounded-3xl px-4 py-3 bg-danger/10 dark:bg-dark-danger/10 border border-danger dark:border-dark-danger">
                 <AlertCircle size={16} color={theme.colors.danger} />

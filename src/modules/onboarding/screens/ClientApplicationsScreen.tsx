@@ -12,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
 import { RootState } from "@/core/store";
+import { queryKeys } from "@/core/query/queryKeys";
 import { useToast } from "@/design-system/ui/feedback/Toast";
 
 import {
@@ -57,6 +58,12 @@ export function ClientApplicationsScreen() {
       });
       await queryClient.invalidateQueries({
         queryKey: ["onboarding", "invitations"],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.all,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.unreadByWorkspace,
       });
     },
     onError: () => {
@@ -126,6 +133,12 @@ export function ClientApplicationsScreen() {
                   <Detail
                     label="Date of birth"
                     value={application.date_of_birth}
+                  />
+                ) : null}
+                {application.filing_status ? (
+                  <Detail
+                    label="Filing status"
+                    value={application.filing_status.replaceAll("_", " ")}
                   />
                 ) : null}
                 {application.client_code ? (

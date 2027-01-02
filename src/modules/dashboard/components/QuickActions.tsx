@@ -9,6 +9,18 @@ type QuickAction = {
 };
 
 export function QuickActions({ actions }: { actions: QuickAction[] }) {
+  const dashboardAction = actions.find((action) => action.title === "Dashboard");
+  const needsAttentionAction: QuickAction = {
+    title: "Needs Your Attention",
+    href: dashboardAction?.href ?? "/",
+  };
+  const visibleActions = [
+    needsAttentionAction,
+    ...actions.filter(
+      (action) => action.title !== "Needs Your Attention",
+    ),
+  ];
+
   return (
     <View
       className="
@@ -17,7 +29,7 @@ export function QuickActions({ actions }: { actions: QuickAction[] }) {
       gap-3
       "
     >
-      {actions.map((action) => (
+      {visibleActions.map((action) => (
         <ActionChip
           key={action.href}
           title={action.title}

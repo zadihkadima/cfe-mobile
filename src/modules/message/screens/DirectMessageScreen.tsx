@@ -8,6 +8,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
@@ -25,6 +26,7 @@ import {
 import { DirectMessage } from "../api/directTypes";
 import { useDirectConversations } from "../hooks/useDirectConversations";
 import { useDirectMessageSocket } from "../hooks/useDirectMessageSocket";
+import { useKeyboardVisible } from "@/core/hooks/useKeyboardVisible";
 
 export function DirectMessageScreen({
   conversationId,
@@ -47,6 +49,8 @@ export function DirectMessageScreen({
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const listRef = useRef<FlatList<DirectMessage>>(null);
+  const insets = useSafeAreaInsets();
+  const keyboardVisible = useKeyboardVisible();
 
   useDirectMessageSocket(canAccess);
 
@@ -248,7 +252,12 @@ export function DirectMessageScreen({
           />
         )}
 
-        <View className="flex-row items-end border-t border-border bg-surface p-2.5 dark:border-dark-border dark:bg-dark-surface">
+        <View
+          className="flex-row items-end border-t border-border bg-surface p-2.5 dark:border-dark-border dark:bg-dark-surface"
+          style={{
+            paddingBottom: keyboardVisible ? 10 : Math.max(insets.bottom, 10),
+          }}
+        >
           <TextInput
             value={draft}
             onChangeText={setDraft}
