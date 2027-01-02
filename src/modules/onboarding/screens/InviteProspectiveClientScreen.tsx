@@ -14,6 +14,7 @@ import { Redirect } from "expo-router";
 import { useSelector } from "react-redux";
 
 import { RootState } from "@/core/store";
+import { queryKeys } from "@/core/query/queryKeys";
 
 import { FormInput } from "@/modules/auth/components/FormInput";
 import { SharedLayout } from "@/design-system/ui/layout/SharedLayout";
@@ -33,12 +34,14 @@ const revocableStatuses: OnboardingStatus[] = [
 
 export function InviteProspectiveClientScreen() {
   const role = useSelector((state: RootState) => state.auth.user?.role);
+  const canManageInvitations = role === "admin" || role === "manager";
   const [email, setEmail] = useState("");
   const queryClient = useQueryClient();
   const toast = useToast();
   const invitationsQuery = useQuery({
     queryKey: ["onboarding", "invitations"],
     queryFn: listProspectiveInvitations,
+    enabled: canManageInvitations,
   });
 
   const createMutation = useMutation({
@@ -48,6 +51,12 @@ export function InviteProspectiveClientScreen() {
       toast.show("Invitation email sent", { tone: "success" });
       await queryClient.invalidateQueries({
         queryKey: ["onboarding", "invitations"],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.all,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.unreadByWorkspace,
       });
     },
     onError: () => {
@@ -64,10 +73,12 @@ export function InviteProspectiveClientScreen() {
       await queryClient.invalidateQueries({
         queryKey: ["onboarding", "invitations"],
       });
-
-      if (role !== "admin" && role !== "manager") {
-        return <Redirect href="/user/client" />;
-      }
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.all,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.notifications.unreadByWorkspace,
+      });
     },
     onError: () => {
       toast.show("Could not revoke the invitation.", { tone: "danger" });
@@ -87,6 +98,10 @@ export function InviteProspectiveClientScreen() {
         },
       ],
     );
+  }
+
+  if (!canManageInvitations) {
+    return <Redirect href={role ? "/user/client" : "/auth/login"} />;
   }
 
   return (
@@ -119,11 +134,22 @@ export function InviteProspectiveClientScreen() {
           <TouchableOpacity
             className="h-12 flex-row items-center justify-center rounded-2xl bg-primary px-4 dark:bg-dark-primary"
             accessibilityRole="button"
-            disabled={createMutation.isPending || email.trim().length === 0}
+            disabled={
+              !canManageInvitations ||
+              createMutation.isPending ||
+              email.trim().length === 0
+            }
             style={{
-              opacity: createMutation.isPending || !email.trim() ? 0.6 : 1,
+              opacity:
+                !canManageInvitations ||
+                createMutation.isPending ||
+                !email.trim()
+                  ? 0.6
+                  : 1,
             }}
-            onPress={() => createMutation.mutate(email.trim())}
+            onPress={() => {
+              if (canManageInvitations) createMutation.mutate(email.trim());
+            }}
           >
             {createMutation.isPending ? (
               <ActivityIndicator color="white" />
